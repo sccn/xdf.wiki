@@ -2,7 +2,7 @@
 
 If a stream has the content-type **EEG**, we recommend that meta-data about the stream adheres to the structure and naming laid out in the following. While all meta-data is optional, we recommend that any stream should describe at least the channel labels.
 
-<code language="xml"> 
+```xml
 <channels>            <!-- per-channel meta-data; might be repeated --> 
   <channel>           <!-- description of one channel, repeated (one for each channel in the time series) --> 
     <unit>            <!-- measurement unit (strongly preferred unit: microvolts) --> 
@@ -100,3 +100,4 @@ If a stream has the content-type **EEG**, we recommend that meta-data about the 
   <compensated_lag>   <!-- amount of hardware/system lag that has been implicitly 
                            compensated for in the stream's time stamps (in seconds) --> 
 </acquisition> 
+```
