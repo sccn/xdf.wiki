@@ -2,7 +2,7 @@
 
 This information may be added to any recording where information about the recording environment is available.
 
-<code language="xml">
+```xml
 <facility>          # information about the recording facility (i.e. lab) 
   <lab>             # name of the lab/center/etc. (e.g. HolmesLab) 
   <department>      # department of the lab within the organization (e.g. Department of Neurology) 
@@ -11,4 +11,4 @@ This information may be added to any recording where information about the recor
   <room>            # identification of the experiment space (e.g. CES Lab or B173E) 
   <technician>      # name or other ID of the technician who was responsible for data collection 
 </facility>
-</code>
+```
