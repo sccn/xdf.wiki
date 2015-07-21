@@ -72,12 +72,12 @@ Any information that can be represented in any of the existing XML-formatted con
 
 This chunk must be at the beginning of the file, right after the magic bytes. Right now, only the `<version>` field is mandatory:
 
-<code language="xml">
+```xml
 <?xml version="1.0"?> 
 <info> 
     <version>1</version> 
 </info> 
-</code>
+```
 
 The `<version>` element is a floating-point number (e.g., 1.1) and refers to the version of the format specification that is used in the file.
 
@@ -97,7 +97,7 @@ For a minimum level of interpretability, the stream should furthermore include t
 
 The following example shows the minimal XML content as populated by an early client, which in addition includes the fields `<source_id>` (a unique ID or serial number of the data source), `<created_at>` (a creation time stamp of the stream), `<uid>` (a unique ID of the stream), `<session_id>` (for identification of the recording session that this stream belongs to, if multiple), and `<hostname>`, which identifies the machine on which the stream was collected (e.g., possibly facilitating time synchronization).
 
-<code language="xml">
+```xml
 <?xml version="1.0"?> 
 <info> 
     <name>BioSemi</name> 
@@ -113,7 +113,7 @@ The following example shows the minimal XML content as populated by an early cli
     <hostname>Jordan</hostname> 
     <desc /> 
 </info> 
-</code>
+```
 
 # Samples chunk
 
@@ -189,7 +189,7 @@ Each stream must have a StreamHeader and StreamFooter chunk. The StreamFooter ch
 
 This example shows some fields that could be present in a StreamFooter chunk. Other examples include an event table for pre-defined events (such as those used in classic BCI experiments) or other metrics derived from the data.
 
-<code language="xml">
+```xml
 <?xml version="1.0"?> 
 <info> 
     <first_timestamp>10032.5</first_timestamp> 
@@ -197,4 +197,4 @@ This example shows some fields that could be present in a StreamFooter chunk. Ot
     <sample_count>345242</sample_count> 
     <measured_srate>250.09</measured_srate> 
 </info> 
-</code>
+```
