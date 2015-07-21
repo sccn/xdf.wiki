@@ -2,7 +2,7 @@
 
 If a stream has the content-type **Gaze**, we recommend that meta-data about the stream adheres to the structure and naming laid out in the following. While all meta-data is optional, we recommend that any stream should describe at least for each channel the label, eye, type and unit parameters.
 
-<code language="xml">
+```xml
 <channels>           # specification of the channel layout 
   <channel>          # information about a single channel (repeated for each)
     <label>          # label of the channel 
@@ -31,4 +31,4 @@ If a stream has the content-type **Gaze**, we recommend that meta-data about the
   <model>            # model name of the device
   <serial_number>    # serial number of the device
 </acquisition> 
-</code>
+```
