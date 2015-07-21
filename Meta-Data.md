@@ -12,7 +12,7 @@ The most important goal is to lay out and delineate the basic categories of the 
 
 # Notes on editing
 
-When editing please try to be consistent with the current naming/formatting style. The meta-information is presented within `\`\`\`xml` and `\`\`\`` tags. Comments are started by the # character. Use two spaces to indent by one level. Make sure to add a space before the end of the line.
+When editing please try to be consistent with the current naming/formatting style. The meta-information is presented within `    ```xml    ` and `    ```    ` tags. Comments are started by the # character. Use two spaces to indent by one level. Make sure to add a space before the end of the line.
 
 Expert note: This is a human-readable description for a simplified XML grammar which does not include attributes. 
 
