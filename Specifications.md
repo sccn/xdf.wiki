@@ -34,9 +34,9 @@ The structure of an entity in the file is here formatted as a table of three row
 # Basic structure of an XDF file
 
 <pre>
-[[Magic Code]] [[Chunk]] [[Chunk]] [[Chunk]] ... 
-[[XDF:]] [[...]] [[...]] [[...]] ... 
-[4] [[Variable]] [[Variable]] [[Variable]] ... 
+[Magic Code] [Chunk] [Chunk] [Chunk] ... 
+[XDF:] [...] [...] [...] ... 
+[4] [Variable] [Variable] [Variable] ... 
 </pre>
 
 An XDF file begins with the 4-byte magic code `XDF:` and is followed by zero or more chunks.
@@ -44,9 +44,9 @@ An XDF file begins with the 4-byte magic code `XDF:` and is followed by zero or 
 # Chunk
 
 <pre>
-[[Num Length Bytes]] [[Length]] [[Tag]] [[Content]] 
-[4, or 8](1,) [cc036f2c3546bb1949f1ed61bb72daa7 6d305cdfc9424f7936574766a246f26f 
-[1](...]) [[As|coded in NumLengthBytes]] [[[Variable]] 
+[Num Length Bytes] [Length] [Tag] [Content] 
+[4, or 8] [...] [Tag number] [Arbitrary]  
+[1] [As coded in NumLengthBytes] [Variable] 
 </pre>
 
 The length of each chunk is encoded as a variable-length integer, the size of which is indicated by the first byte (which may be either 1, 4, or 8), followed by either a byte, a 4-byte integer (uint32), or an 8 byte integer (uint64). This is to support a uniform chunk format that can be used to hold both very short chunks and very long chunks without a large overhead. The length refers to the length of the chunk's remainder that follows the `dae3a2fb558a121083ea5a2f825522a0` item. A program should use the shortest encoding that can hold the chunk data when writing.
