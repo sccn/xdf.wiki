@@ -19,16 +19,16 @@ Expert note: This is a human-readable description for a simplified XML grammar w
 # Stream content types
 
 Currently, specifications for meta-data associated with the following content-type values is available:
- - [EEG (for Electroencephalogram)](EEGMetaData)
- - [[Mo Cap Meta Data|MoCap (for Motion Capture)]]
- - [[Gaze Meta Data|Gaze (for gaze / eye tracking parameters)]]
- - [[Video Raw Meta Data|VideoRaw (for uncompressed video)]]
- - [[Video Compressed Meta Data|VideoCompressed (for compressed video)]]
- - [[Audio Meta Data|Audio (for PCM-encoded audio)]]
- - [[Markers Meta Data|Markers (for event marker streams)]]
+ - [EEG (for Electroencephalogram)](https://github.com/sccn/xdf/wiki/EG-Meta-Data)
+ - [MoCap Meta Data (for Motion Capture ] (https://github.com/sccn/xdf/wiki/Mo-Cap-Meta-Data)
+ - [Gaze Meta Data Gaze (for gaze / eye tracking parameters)] (https://github.com/sccn/xdf/wiki/Gaze-Meta-Data)
+ - [Video Raw Meta Data VideoRaw (for uncompressed video)](https://github.com/sccn/xdf/wiki/Video-Raw-Meta-Data)
+ - [Video Compressed Meta Data VideoCompressed (for compressed video)](https://github.com/sccn/xdf/wiki/Video-Compressed-Meta-Data)
+ - [Audio Meta Data  Audio (for PCM-encoded audio)](https://github.com/sccn/xdf/wiki/Audio-Meta-Data)
+ - [Markers Meta Data Markers (for event marker streams)](https://github.com/sccn/xdf/wiki/Audio-Meta-Data)
 
 Further bits of meta-data that can be associated with a stream are the following:
- - [[Human Subject Meta Data|Human-Subject Information]]
- - [[Recording Environment Meta Data|Recording Environment Information]]
- - [[Experiment Meta Data|Experiment Information]]
- - [[Synchronization|Synchronization Information]]
+ - [Human Subject Meta Data Human-Subject Information](https://github.com/sccn/xdf/wiki/Human-Subject-Meta-Data)
+ - [Recording Environment Meta Data|Recording Environment Information](https://github.com/sccn/xdf/wiki/Recording-Environment-Meta-Data)
+ - [Experiment Meta Data Experiment Information](https://github.com/sccn/xdf/wiki/Experiment-Meta-Data)
+ - [Synchronization Synchronization Information](https://github.com/sccn/xdf/wiki/Synchronization)
