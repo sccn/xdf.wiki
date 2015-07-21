@@ -12,7 +12,7 @@ If a stream has the content-type **!VideoRaw**, we recommend that meta-data abou
   <codec>            # should be present, assume RAW if missing
 </encoding>
 
-</display>            # specification of how the images shall be displayed
+</display>           # specification of how the images shall be displayed
   <origin>           # coordinate origin (can be top-left,bottom-left, or, rarely, top-right or bottom-right); assume top-left if missing
   <pixel_aspect>     # aspect ratio (x/y) of the pixels; assume 1.0 if missing
   <x_dpi>            # horizontal resolution of the content, in dots per inch
