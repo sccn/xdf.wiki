@@ -2,7 +2,7 @@
 
 If a stream has the content-type **!MoCap**, we recommend that meta-data about the stream adheres to the structure and naming laid out in the following. While all meta-data is optional, we recommend that any stream should describe at least for each channel the label, marker and type of the channel.
 
-<code language="xml">
+'''xml
 <channels>           # specification of the channel layout 
   <channel>          # information about a single channel (repeated for each)
     <label>          # label of the channel 
@@ -88,4 +88,4 @@ If a stream has the content-type **!MoCap**, we recommend that meta-data about t
   <kinematics>       # system is accounting for physical kinematics (Yes/No) 
   <biomechanics>     # system is accounting for bio-mechanical constraints (Yes/No) 
 </filtering> 
-</code>
+'''
