@@ -49,9 +49,9 @@ An XDF file begins with the 4-byte magic code `XDF:` and is followed by zero or 
 [1] [As coded in NumLengthBytes] [Variable] 
 </pre>
 
-The length of each chunk is encoded as a variable-length integer, the size of which is indicated by the first byte (which may be either 1, 4, or 8), followed by either a byte, a 4-byte integer (uint32), or an 8 byte integer (uint64). This is to support a uniform chunk format that can be used to hold both very short chunks and very long chunks without a large overhead. The length refers to the length of the chunk's remainder that follows the `dae3a2fb558a121083ea5a2f825522a0` item. A program should use the shortest encoding that can hold the chunk data when writing.
+The length of each chunk is encoded as a variable-length integer, the size of which is indicated by the first byte (which may be either 1, 4, or 8), followed by either a byte, a 4-byte integer (uint32), or an 8 byte integer (uint64). This is to support a uniform chunk format that can be used to hold both very short chunks and very long chunks without a large overhead. The length refers to the length of the chunk's remainder that follows the [Length] item. A program should use the shortest encoding that can hold the chunk data when writing.
 
-The chunk tag defines the type of the chunk. In the following sections, only the `6ae93e63e863d14e439ae55162e06c0a` item for each of the respective chunk types is discussed. Currently used tags are 1-6, defined in the following:
+The chunk tag defines the type of the chunk. In the following sections, only the [Content] item for each of the respective chunk types is discussed. Currently used tags are 1-6, defined in the following:
  1. FileHeader (one per file)
  1. StreamHeader (one per stream)
  1. Samples (zero or more per stream)
@@ -59,15 +59,15 @@ The chunk tag defines the type of the chunk. In the following sections, only the
  1. Boundary (zero or more per file)
  1. StreamFooter (one per stream)
 
-Any information that can be represented in any of the existing XML-formatted content areas is preferably stored there instead of in a special chunk type, since XDF has a very scalable process for defining such meta-data. Before a new tag is defined, this tag registry should be queried to avoid collisions. Any newly added chunk must retain the `d84389f68fcde8c84cf12ab60794a233`, `dae3a2fb558a121083ea5a2f825522a0`, and `c3d2a6f9f1c59992cfab9276e1489040` elements so that programs can read through the chunks without having to parse the content structure.  
+Any information that can be represented in any of the existing XML-formatted content areas is preferably stored there instead of in a special chunk type, since XDF has a very scalable process for defining such meta-data. Before a new tag is defined, this tag registry should be queried to avoid collisions. Any newly added chunk must retain the [NumLengthBytes], [Length], and [Bytes] elements so that programs can read through the chunks without having to parse the content structure.  
 
 
-# !FileHeader chunk
+# FileHeader chunk
 
 <pre>
-[XML UTF8 string](2]) 
-[[Valid|XML]] 
-[[As|determined by chunk length]] 
+[XML UTF8 string]
+[Valid XML] 
+[As determined by chunk length] 
 </pre>
 
 This chunk must be at the beginning of the file, right after the magic bytes. Right now, only the `<version>` field is mandatory:
@@ -84,16 +84,16 @@ The `<version>` element is a floating-point number (e.g., 1.1) and refers to the
 # StreamHeader chunk
 
 <pre>
-[[XML UTF8 string](StreamID]) 
-[[Ordinal|number]] [[Valid|XML]] 
-[27b67851487c0b447cdf13dc00286776 
+[XML UTF8 string] 
+[Ordinal number] [Valid XML] 
+[4] [As determined by chunk length]
 </pre>
 
-The `[StreamID](4])` is an arbitrary integer identifier that associates the StreamHeader chunk with the remaining chunks of the same stream. Most recording programs will use ordinal numbers starting from 1.
+The `[StreamID]` is an arbitrary integer identifier that associates the StreamHeader chunk with the remaining chunks of the same stream. Most recording programs will use ordinal numbers starting from 1.
 
 The XML root element of the header is called `<info>` and must contain at least the elements `<channel_count>`, `<nominal_srate>` and `<channel_format>` to be parsed correctly if the version element is 1.x. Of these, `<channel_count>` is a non-negative integer that encodes the number of channels in the stream, `<channel_format>` is a string from the set {int8, int16, int32, int64, float32, double64, string} with possible later extensions (although recording programs should restrict themselves to these baseline formats wherever possible; of these, int64 has limited platform support as of this writing). The field `<nominal_srate>` contains the nominal sampling rate as declared by the recording device or application. Its value is a floating point number in Hertz. If the stream has an irregular sampling rate (that is, the samples are not spaced evenly in time, for example in an event stream), this value must be 0.
 
-For a minimum level of interpretability, the stream should furthermore include the elements `<name>` (a human-readable identifier of the stream source device or application), `<type>` (the overall content-type of the stream, see [MetaData](http://code.google.com/p/xdf/wiki/MetaData) for currently defined content types), and `<desc>` (the root element for all type-specific meta-data beyond this specification). Official recommendations for laying out certain kinds of domain-specific meta-data are organized at the official XDF specification web page.
+For a minimum level of interpretability, the stream should furthermore include the elements `<name>` (a human-readable identifier of the stream source device or application), `<type>` (the overall content-type of the stream, see [MetaData](https://github.com/sccn/xdf/wiki/Meta-Data) for currently defined content types), and `<desc>` (the root element for all type-specific meta-data beyond this specification). Official recommendations for laying out certain kinds of domain-specific meta-data are organized at the official XDF specification web page.
 
 The following example shows the minimal XML content as populated by an early client, which in addition includes the fields `<source_id>` (a unique ID or serial number of the data source), `<created_at>` (a creation time stamp of the stream), `<uid>` (a unique ID of the stream), `<session_id>` (for identification of the recording session that this stream belongs to, if multiple), and `<hostname>`, which identifies the machine on which the stream was collected (e.g., possibly facilitating time synchronization).
 
@@ -118,19 +118,19 @@ The following example shows the minimal XML content as populated by an early cli
 # Samples chunk
 
 <pre>
-[1635e9a9e353ca311a47fcbdb176d3dd [[Num Samples]] 15e91b27ce1621066364f2def2da238f ... d662eaa760cd51ce32701e5bcfad95d5 
-[[Ordinal|number]] [1, 4, or 8](StreamID]) [[Arbitrary]] [[As|defined by format]] ... 
-[[1](4]) [[As|encoded]] [[Variable]] [[Variable]] ... 
+[StreamID] [NumSamplesBytes] [Num Samples] [Sample 1] ... [Sample N]
+[Ordinal|number] [1, 4, or 8] [Arbitrary] [As defined by format] ... 
+[4] [1] [[As encoded]] [Variable] [Variable] ... 
 </pre>
 
-The Samples chunk contains a sequence of one or more samples. It belongs to the stream identified by the integer `[The number of samples in the chunk is a variable-length integer (as previously explained), followed by a sequence of samples. The length of each sample is variable (e.g. when string values are used).
+The Samples chunk contains a sequence of one or more samples. It belongs to the stream identified by the integer The number of samples in the chunk is a variable-length integer (as previously explained), followed by a sequence of samples. The length of each sample is variable (e.g. when string values are used).
 
 ## Structure of Sample
 
 <pre>
-6545233479d20366604af0bfcb2af948 [[Optional Time Stamp]] 6b04868a780a457c7b503beac8904cc1 [[Value|2]] ... 1c558f7a8083108b9599446fefceb986 
-[0 or 8](StreamID]`.) [in seconds](Double,) [[Value|as defined by format]] ... 
-[if TimeStampBytes==8, 0 if TimeStampBytes==0](1][8) [[Variable]] ... 
+[TimeStampBytes] [Optional Time Stamp] [Value 1] [Value 2] ... [Value N] 
+[0 or 8] [Double, in seconds] [Value as defined by format] ... 
+[1][8 if TimeStampBytes==8, 0 if TimeStampBytes==0] [[Variable]] ... 
 </pre>
 
 A sample in the Samples chunk may or may not have an associated time stamp. Its presence is encoded by the first byte (which may be 0 or 8). The number of Values is determined by the fixed number of channels of the stream that is given in the StreamHeader chunk (in the element `<channel_count>`). The time stamp, if present, is in seconds relative to some epoch.
@@ -140,9 +140,9 @@ A sample in the Samples chunk may or may not have an associated time stamp. Its 
 For numeric values (these are all little Endian):
 
 <pre>
-[float, int64, int32, int16 or int8](double,) 
-[[Arbitrary]] 
-[4, 8, 4, 2 or 1](8,) 
+[double, float, int64, int32, int16 or int8] 
+[Arbitrary] 
+[8, 4, 2 or 1]
 </pre>
 
 The baseline specification omits unsigned integers to reduce the chance of sign errors, especially if stream meta-data is incomplete or omitted. If bit patterns or other coded data are to be stored, the sign should be treated as a data bit. Ideally, such use is indicated through appropriate choice of the content type or other meta-data.
@@ -150,17 +150,17 @@ The baseline specification omits unsigned integers to reduce the chance of sign 
 For non-numeric (i.e., string or binary) values, a variable-length encoding is used:
 
 <pre>
-[[Num Length Bytes]] [[Length]] [[String Content]] 
-[4, or 8](1,) [6d305cdfc9424f7936574766a246f26f 
-[1](...]) [[As|encoded]] [[Length]] 
+[Num Length Bytes] [Length] [String Content] 
+[4, or 8] [...] [Arbitrary] 
+[1] [As encoded] [Length] 
 </pre>
 
 # ClockOffset chunk
 
 <pre>
-[aa89427dce8cf240d6ca1cc1833f8b56 787c9c37a03f8089664a1e57dfca5395 
-ab6b38c76fb154aabece9fe598e7e36e 0647e91dbed28e9bb1898479f1a4eeef 0647e91dbed28e9bb1898479f1a4eeef 
-[4](StreamID]) [[8](8])  
+[StreamID] [CollectionTime] [OffsetValue] 
+[Ordinal number] [Double in seconds] [Double in seconds] 
+[4] [8] [8] 
 </pre>
 
 The ClockOffset chunk contains a single offset measurement that serves to map the time stamps of the given stream into a clock domain that is congruent with other streams. This information is only necessary when the collected data stems from mutually unsynchronized clocks and is collected on a best-effort basis. A high-quality importer may collect all ClockOffset chunks for a given stream and linearly interpolate between them to obtain the time offset for any point in time of the stream. This offset, when added to the stream's own time stamps, will yield time stamps that are in a synchronized domain. A simple incremental processing system might only add the most recent ClockOffset to a given time stamp in the stream, or ignore the offsets altogether (assuming that all streams were collected on the same machine). The best possible alignment is obtained by performing a robust linear fit through the offsets and their respective collection times (collection times are read off the same clock as the stream samples' time stamps). 
@@ -170,8 +170,10 @@ A recording system producing such offset measurements may collect them every few
 # Boundary chunk
 
 <pre>
-[[0x43 0xA5 0x46 0xDC 0xCB 0xF5 0x41 0x0F 0xB3 0x0E 0xD5 0x46 0x73 0x83 0xCB 0xE4](UUID]) 
-[</pre>
+[UUID]
+[0x43 0xA5 0x46 0xDC 0xCB 0xF5 0x41 0x0F 0xB3 0x0E 0xD5 0x46 0x73 0x83 0xCB 0xE4] 
+[16]
+</pre>
 
 This UUID can be used when seeking into the file or when repairing a corrupted recording; searching for this signature before the seek point allows to find the beginning of the subsequent chunk. We recommend writing Boundary chunks every 10 seconds.
 
@@ -180,9 +182,9 @@ This UUID can be used when seeking into the file or when repairing a corrupted r
 Each stream must have a StreamHeader and StreamFooter chunk. The StreamFooter chunks are located after all Sample chunks at the very end of the file and indicate that the stream was closed correctly. The content of a StreamFooter chunk is redundant, that is, the information contained therein can always be reconstructed by reading the (entire) XDF file. Its primary use is to facilitate the work of importers, because a StreamFooter chunk can contain pre-computed information, which in general reduces the time needed to import an XDF file.
 
 <pre>
-[StreamID](16]) [UTF8 string](XML) 
-[[Ordinal|number]] [[Valid|XML]] 
-[4] [[As|determined by chunk length]] 
+[StreamID] [XML UTF8 string] 
+[Ordinal number] [[Valid XML]] 
+[4] [As|determined by chunk length] 
 </pre>
 
 This example shows some fields that could be present in a StreamFooter chunk. Other examples include an event table for pre-defined events (such as those used in classic BCI experiments) or other metrics derived from the data.
