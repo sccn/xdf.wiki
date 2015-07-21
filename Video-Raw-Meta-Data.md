@@ -2,7 +2,7 @@
 
 If a stream has the content-type **!VideoRaw**, we recommend that meta-data about the stream adheres to the structure and naming laid out in the following. While most meta-data is optional, at least fields width, height, and color_format under encoding must be present. Colors are not compressed, i.e., one color channel corresponds to a stream channel (e.g., an RGB color pixel takes up 3 channels).
 
-<code language="xml">
+```xml
 <encoding>           # specification of how each sample (frame) is encoded
   <width>            # width of each sample, in pixels; must be present
   <height>           # height of each sample, in pixels; must be present
@@ -19,7 +19,7 @@ If a stream has the content-type **!VideoRaw**, we recommend that meta-data abou
   <y_dpi>            # vertical resolution of the content, in dots per inch
 </display>
 
-</acquisition>        # information on how the data was acquired
+</acquisition>       # information on how the data was acquired
   <manufacturer>     # manufacturer of the acquisition device
   <model>            # model of the acquisition device used
   <serial_number>    # serial number of the acquisition device
@@ -37,7 +37,7 @@ If a stream has the content-type **!VideoRaw**, we recommend that meta-data abou
   </distortion> 
 </acquisition>
 
-<content>             # information about the video content
+<content>            # information about the video content
   <copyright>        # copyright statement 
 </content>
-</code>
+```
