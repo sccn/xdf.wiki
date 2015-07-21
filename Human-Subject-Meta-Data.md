@@ -1,8 +1,7 @@
 # This page specifies the meta-data for human subjects.
 
 This information may be added to any recording of human subject data.
-
-<code language="xml">
+```xml
 <subject>          # information about the human subject 
   <id>             # de-personalized identifier 
   <age>            # age in years 
@@ -17,4 +16,4 @@ This information may be added to any recording of human subject data.
     <alcohol>      # whether the subject has consumed alcohol within 24 hours before the recording (Yes or No)
   </medication> 
 </subject> 
-</code>
+```
