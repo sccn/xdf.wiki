@@ -19,8 +19,8 @@ Expert note: This is a human-readable description for a simplified XML grammar w
 # Stream content types
 
 Currently, specifications for meta-data associated with the following content-type values is available:
- - [EEG (for Electroencephalogram)](https://github.com/sccn/xdf/wiki/EG-Meta-Data)
- - [MoCap Meta Data (for Motion Capture ] (https://github.com/sccn/xdf/wiki/Mo-Cap-Meta-Data)
+ - [EEG (for Electroencephalogram)](https://github.com/sccn/xdf/wiki/EEG-Meta-Data)
+ - [MoCap Meta Data (for Motion Capture ] (https://github.com/sccn/xdf/wiki/MoCap-Meta-Data)
  - [Gaze Meta Data Gaze (for gaze / eye tracking parameters)] (https://github.com/sccn/xdf/wiki/Gaze-Meta-Data)
  - [Video Raw Meta Data VideoRaw (for uncompressed video)](https://github.com/sccn/xdf/wiki/Video-Raw-Meta-Data)
  - [Video Compressed Meta Data VideoCompressed (for compressed video)](https://github.com/sccn/xdf/wiki/Video-Compressed-Meta-Data)
