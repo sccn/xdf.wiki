@@ -8,9 +8,9 @@ If a stream has the content-type **EEG**, we recommend that meta-data about the 
     <unit>            # measurement unit (strongly preferred unit: microvolts) 
     <type>            # channel content-type (EEG, EMG, EOG, ...) 
     <label>           # channel label, according to labeling scheme; 
-                        the preferred labeling scheme for EEG is 10-20 (or the finer-grained 10-5) 
+                      # the preferred labeling scheme for EEG is 10-20 (or the finer-grained 10-5) 
     <location>        # measured location (note: this may be arbitrary but should then include 
-                        well-known fiducials (landmarks) for co-registration) 
+                      # well-known fiducials (landmarks) for co-registration) 
       <X>             # coordinate axis pointing from the center of the head to the right, in millimeters 
       <Y>             # coordinate axis pointing from the center of the head to the front, in millimeters 
       <Z>             # coordinate axis pointing from the center of the head to the top, in millimeters 
@@ -56,7 +56,7 @@ If a stream has the content-type **EEG**, we recommend that meta-data about the 
  
 <reference>           # signal referencing scheme 
   <label>             # name of the dedicated reference channel(s), if part of the 
-                        measured channels (repeated if multiple) 
+                      # measured channels (repeated if multiple) 
   <subtracted>        # Yes if a reference signal has already been subtracted from the data, otherwise No 
   <common_average>    # Yes if the subtracted reference signal was a common average, otherwise No 
 </reference> 
@@ -96,8 +96,8 @@ If a stream has the content-type **EEG**, we recommend that meta-data about the 
   <manufacturer>      # manufacturer of the amplifier (e.g. BioSemi) 
   <model>             # model name of the amplifier (e.g. BrainAmp)
   <precision>         # the theoretical number of bits precision delivered by the amplifier 
-                        (typical values are 8, 16, 24, 32)
+                      # (typical values are 8, 16, 24, 32)
   <compensated_lag>   # amount of hardware/system lag that has been implicitly 
-                        compensated for in the stream's time stamps (in seconds) 
+                      # compensated for in the stream's time stamps (in seconds) 
 </acquisition> 
 ```
