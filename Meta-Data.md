@@ -25,7 +25,7 @@ Currently, specifications for meta-data associated with the following content-ty
  - [VideoRaw (for uncompressed video)](https://github.com/sccn/xdf/wiki/Video-Raw-Meta-Data)
  - [VideoCompressed (for compressed video)](https://github.com/sccn/xdf/wiki/Video-Compressed-Meta-Data)
  - [Audio (for PCM-encoded audio)](https://github.com/sccn/xdf/wiki/Audio-Meta-Data)
- - [Markers (for event marker streams)](https://github.com/sccn/xdf/wiki/Audio-Meta-Data)
+ - [Markers (for event marker streams)](https://github.com/sccn/xdf/wiki/Markers-Meta-Data)
 
 Further bits of meta-data that can be associated with a stream are the following:
  - [Human-Subject Information](https://github.com/sccn/xdf/wiki/Human-Subject-Meta-Data)
