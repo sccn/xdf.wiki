@@ -45,7 +45,7 @@ An XDF file begins with the 4-byte magic code `XDF:` and is followed by zero or 
 
 <pre>
 [Num Length Bytes] [Length] [Tag] [Content] 
-[4, or 8] [...] [Tag number] [Arbitrary]  
+[1, 4, or 8] [...] [Tag number] [Arbitrary]  
 [1] [As coded in NumLengthBytes] [Variable] 
 </pre>
 
@@ -84,7 +84,7 @@ The `<version>` element is a floating-point number (e.g., 1.1) and refers to the
 # StreamHeader chunk
 
 <pre>
-[XML UTF8 string] 
+[StreamID] [XML UTF8 string] 
 [Ordinal number] [Valid XML] 
 [4] [As determined by chunk length]
 </pre>
