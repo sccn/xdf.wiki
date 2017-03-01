@@ -34,7 +34,7 @@ The structure of an entity in the file is here formatted as a table of three row
 # Basic structure of an XDF file
 
 <pre>
-[Magic Code] [Chunk] [Chunk] [Chunk] ... 
+[MagicCode] [Chunk] [Chunk] [Chunk] ... 
 [XDF:] [...] [...] [...] ... 
 [4] [Variable] [Variable] [Variable] ... 
 </pre>
@@ -44,7 +44,7 @@ An XDF file begins with the 4-byte magic code `XDF:` and is followed by zero or 
 # Chunk
 
 <pre>
-[Num Length Bytes] [Length] [Tag] [Content] 
+[NumLengthBytes] [Length] [Tag] [Content] 
 [1, 4, or 8] [...] [Tag number] [Arbitrary]  
 [1] [As coded in NumLengthBytes] [Variable] 
 </pre>
@@ -118,7 +118,7 @@ The following example shows the minimal XML content as populated by an early cli
 # Samples chunk
 
 <pre>
-[StreamID] [NumSamplesBytes] [Num Samples] [Sample 1] ... [Sample N]
+[StreamID] [NumSamplesBytes] [NumSamples] [Sample 1] ... [Sample N]
 [Ordinal|number] [1, 4, or 8] [Arbitrary] [As defined by format] ... 
 [4] [1] [[As encoded]] [Variable] [Variable] ... 
 </pre>
@@ -128,7 +128,7 @@ The Samples chunk contains a sequence of one or more samples. It belongs to the 
 ## Structure of Sample
 
 <pre>
-[TimeStampBytes] [Optional Time Stamp] [Value 1] [Value 2] ... [Value N] 
+[TimeStampBytes] [OptionalTimeStamp] [Value 1] [Value 2] ... [Value N] 
 [0 or 8] [Double, in seconds] [Value as defined by format] ... 
 [1][8 if TimeStampBytes==8, 0 if TimeStampBytes==0] [[Variable]] ... 
 </pre>
@@ -150,7 +150,7 @@ The baseline specification omits unsigned integers to reduce the chance of sign 
 For non-numeric (i.e., string or binary) values, a variable-length encoding is used:
 
 <pre>
-[Num Length Bytes] [Length] [String Content] 
+[NumLengthBytes] [Length] [StringContent] 
 [4, or 8] [...] [Arbitrary] 
 [1] [As encoded] [Length] 
 </pre>
@@ -184,7 +184,7 @@ Each stream must have a StreamHeader and StreamFooter chunk. The StreamFooter ch
 <pre>
 [StreamID] [XML UTF8 string] 
 [Ordinal number] [[Valid XML]] 
-[4] [As|determined by chunk length] 
+[4] [As determined by chunk length] 
 </pre>
 
 This example shows some fields that could be present in a StreamFooter chunk. Other examples include an event table for pre-defined events (such as those used in classic BCI experiments) or other metrics derived from the data.
