@@ -123,7 +123,7 @@ The following example shows the minimal XML content as populated by an early cli
 [4] [1] [[As encoded]] [Variable] [Variable] ... 
 </pre>
 
-The Samples chunk contains a sequence of one or more samples. It belongs to the stream identified by the integer The number of samples in the chunk is a variable-length integer (as previously explained), followed by a sequence of samples. The length of each sample is variable (e.g. when string values are used).
+The Samples chunk contains a sequence of one or more samples. It belongs to the stream identified by the integer `StreamID`. The number of samples in the chunk is a variable-length integer (as previously explained), followed by a sequence of samples. The length of each sample is variable (e.g. when string values are used).
 
 ## Structure of Sample
 
