@@ -49,7 +49,7 @@ If a stream has the content-type **EEG**, we recommend that meta-data about the 
         <center>      # center frequency of the notch filter (in Hz) 
         <bandwidth>   # width of the notch frequency band (in Hz), if known 
         <order>       # filter order, if applicable 
-      </lowpass> 
+      </notch> 
     </filtering> 
   </channel> 
 </channels> 
