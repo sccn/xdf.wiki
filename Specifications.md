@@ -1,4 +1,4 @@
-# This page contains the format specifications of XDF 1.0 (currently in beta).
+# Format specifications of XDF 1.0 (beta)
 
 # Introduction
 
