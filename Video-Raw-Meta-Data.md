@@ -19,7 +19,7 @@ If a stream has the content-type **!VideoRaw**, we recommend that meta-data abou
   <y_dpi>            # vertical resolution of the content, in dots per inch
 </display>
 
-</acquisition>       # information on how the data was acquired
+<acquisition>       # information on how the data was acquired
   <manufacturer>     # manufacturer of the acquisition device
   <model>            # model of the acquisition device used
   <serial_number>    # serial number of the acquisition device
