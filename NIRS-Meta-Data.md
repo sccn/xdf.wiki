@@ -2,7 +2,7 @@
 
 If a stream has the content-type **NIRS**, we recommend that meta-data about the stream adheres to the structure and naming laid out below. While all meta-data is optional, we recommend that any stream should describe at least those tags marked with an * below (and their parent containers) .
 
-```
+```xml
 <channels>                # per-channel meta-data 
   <channel>               # description of one channel (one per channel in the time series)
     <label>               # unique channel label; an example naming scheme that references 
