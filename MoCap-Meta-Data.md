@@ -1,6 +1,6 @@
 # This page specifies the meta-data for motion capture recordings.
 
-If a stream has the content-type **!MoCap**, we recommend that meta-data about the stream adheres to the structure and naming laid out in the following. While all meta-data is optional, we recommend that any stream should describe at least for each channel the label, marker and type of the channel.
+If a stream has the content-type **MoCap**, we recommend that meta-data about the stream adheres to the structure and naming laid out in the following. While all meta-data is optional, we recommend that any stream should describe at least for each channel the label, marker and type of the channel.
 
 ```xml
 <channels>           # specification of the channel layout 
