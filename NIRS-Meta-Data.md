@@ -1,4 +1,4 @@
-## This page specifies the meta-data for NIRS recordings.
+# This page specifies the meta-data for NIRS recordings.
 
 If a stream has the content-type **NIRS**, we recommend that meta-data about the stream adheres to the structure and naming laid out below. While all meta-data is optional, we recommend that any stream should describe at least those tags marked with an * below (and their parent containers) .
 
