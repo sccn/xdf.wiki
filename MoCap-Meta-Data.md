@@ -10,7 +10,8 @@ If a stream has the content-type **MoCap**, we recommend that meta-data about th
     <object>         # label of the object that this channel refers to, if any 
     <type>           # type of data in this channel, can be an of the following values:
                      # ** PositionX, PositionY, PositionZ for euclidean position (strongly preferred unit: meters),
-                     # ** OrientationA, OrientationB, OrientationC, OrientationD for quaternion-based orientations,
+                     # ** OrientationA, OrientationB, OrientationC, OrientationD for quaternion-based orientations
+                     #    (where B, C, D are the three axial components),
                      # ** OrientationP, OrientationH, OrientationR for Euler angles (pitch/heading/roll)
                      # ** Confidence for confidence information (preferred unit: normalized)
     <unit>           # measurement unit (e.g., meters)
