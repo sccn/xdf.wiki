@@ -1,6 +1,6 @@
 # This page specifies the meta-data for raw video recordings.
 
-If a stream has the content-type **!VideoRaw**, we recommend that meta-data about the stream adheres to the structure and naming laid out in the following. While most meta-data is optional, at least fields width, height, and color_format under encoding must be present. Colors are not compressed, i.e., one color channel corresponds to a stream channel (e.g., an RGB color pixel takes up 3 channels).
+If a stream has the content-type **VideoRaw**, we recommend that meta-data about the stream adheres to the structure and naming laid out in the following. While most meta-data is optional, at least fields width, height, and color_format under encoding must be present. Colors are not compressed, i.e., one color channel corresponds to a stream channel (e.g., an RGB color pixel takes up 3 channels).
 
 ```xml
 <encoding>           # specification of how each sample (frame) is encoded
