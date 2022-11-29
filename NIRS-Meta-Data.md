@@ -57,7 +57,7 @@ If a stream has the content-type **NIRS**, we recommend that meta-data about the
 
 <optodes>                 # per-optode meta-data
   <optode>                # description of a single optode, repeated for each optode
-    <function>*           # optode type based on its function:
+    <function>*           # optode type based on its function; one of:
                           #  ** Source
                           #  ** Detector
     <label>*              # source/detector label (e.g., a number)
@@ -73,16 +73,16 @@ If a stream has the content-type **NIRS**, we recommend that meta-data about the
       <Y>                 # coordinate Y axis in millimeters (vertical)
                           # the direction into the plane is assumed to go towards the head
     </location_planar>
-    <source>              # extension space for information specific to source optodes
+    <source>              # additional information specific to source optodes
     </source>
-    <detector>            # extension space for information specific to detector optodes
+    <detector>            # additional information specific to detector optodes
     </detector>
-    <hardware>            # references the name of an optode hardware defined in <hardwares>, if specified
-    <module>              # references the name of a module/group defined in <modules>, if specified
+    <hardware>            # references the name of an optode hardware defined in a <hardware> entry, if specified
+    <module>              # references the name of a module/group defined in a <module> entry, if specified
   </optode>
 </optodes>
 
-<hardwares>               # information about optode hardware
+<hardwares>               # optional information about optode hardware
   <hardware>              # describes one type of optode hardware;
                           # repeated for each type of source or detector hardware used on this device
                           # includes other vendor-specific tags as needed (e.g., spring type, light guide length)
@@ -100,7 +100,7 @@ If a stream has the content-type **NIRS**, we recommend that meta-data about the
   </hardware>
 </hardwares>
 
-<modules>                 # a list of modules/groups of optodes
+<modules>                 # optional list of modules/groupings of optodes
   <module>                # information describing a module/group of optodes
                           # (may correspond to, e.g., docks, amplifiers, sensor bundles)
                           # may include other vendor-specific tags as needed
@@ -109,7 +109,7 @@ If a stream has the content-type **NIRS**, we recommend that meta-data about the
   </module>
 </modules>
 
-<illuminations>           # information about source illumination patterns
+<illuminations>           # optional information about source illumination patterns
   <illumination>          # describes an illumination pattern; may be repeated
     <label>               # unique name of an illumination pattern (e.g., bilateral, a number, etc.)
     <num_steps>           # total number of steps (time bins) that a sample (illumination cycle) is divided into
@@ -125,7 +125,7 @@ If a stream has the content-type **NIRS**, we recommend that meta-data about the
   </illumination>
 </illuminations>
 
-<fiducials>               # locations of fiducials/landmarks
+<fiducials>               # optional locations of fiducials/landmarks
                           # see <coord_origins> for what coordinate origin is assumed
   <fiducial>              # information about a single fiducial/landmark, repeated for each fiducial
     <label>               # name of the location, e.g.:
@@ -141,19 +141,19 @@ If a stream has the content-type **NIRS**, we recommend that meta-data about the
   </fiducial>
 </fiducials>
 
-<coord_origins>           # definition of coordinate system origins
-  <head>                  # 3d head coordinate origin, with the following predefined positions:
+<coord_origins>           # optional definition of coordinate system origins
+  <head>                  # 3d head coordinate origin, which can be one of the following predefined positions:
                           # ** MidPreAuricular:      midpoint between left and right preauricular points (LPA/RPA)
                           #                          (assumed if omitted)
                           # ** PreAuricularXNasion:  intersection of LPA/RPA line and an orthogonal line to the nasion
                           # ** AnteriorCommissure:   origin in various MRI scanner coordinate systems (e.g., MNI, Talairach)
                           # ** BregmaPoint:          a skull landmark
                           # ** Device:               a (NIRS) device-specific origin (fiducials are needed to relate to head)
-                          # ** Custom:               fiducials are needed to relate to head
+                          # ** Custom:               other origin; fiducials are needed to relate to head
   <planar>                # origin of planar locations; typically a surface point, e.g., a 10-20 location such as FPz
 </coord_origins>
 
-<cap>                     # information about the NIRS cap
+<cap>                     # optional information about the NIRS cap
                           # may include additional vendor-specific tags describing the features of the cap
   <manufacturer>          # manufacturer of the cap
   <name>                  # unique name/descriptor of the cap (e.g., serial number)
@@ -162,7 +162,7 @@ If a stream has the content-type **NIRS**, we recommend that meta-data about the
 </cap>
 
 <acquisition>             # information about the signal acquisition device (amplifier/hub)
-  <modality>              # NIRS modality measured, or comma-separated list if multiple in one stream (rare):
+  <modality>              # NIRS modality measured, or comma-separated list if multiple NIRS modalities in one stream (rare):
                           #  ** CW: Continuous Wave (assumed if not specified)
                           #  ** FD: Frequency Domain
                           #  ** TD-G: Time Domain Gated
