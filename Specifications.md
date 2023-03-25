@@ -151,7 +151,7 @@ For non-numeric (i.e., string or binary) values, a variable-length encoding is u
 
 <pre>
 [NumLengthBytes] [Length] [StringContent] 
-[4, or 8] [...] [Arbitrary] 
+[1, 4, or 8] [...] [Arbitrary] 
 [1] [As encoded] [Length] 
 </pre>
 
