@@ -10,7 +10,7 @@ If a stream has the content-type **NIRS**, we recommend that meta-data about the
                           # may be included (i.e., aux channels, dark measurement channels) where
                           # one or more of those tags are omitted; all other tags are optional
     <label>               # unique channel label; an example naming scheme that references
-                          # the source, detector and wavelength is: Src23-Dct6:750
+                          # the source, detector and wavelength is: S23-D06:750
     <type>                # type of data measured in this channel
                           # Typically Intensity, assumed if unspecified
                           # some devices may yield different or additional data types, e.g.:
